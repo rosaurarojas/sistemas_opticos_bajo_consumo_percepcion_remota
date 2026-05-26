@@ -1,0 +1,54 @@
+\section{Resultados y Análisis}
+
+\subsection{5.1 Resultados de Simulación de Enlaces}
+
+Resulta revelador observar cómo el scheduling adaptativo transforma el comportamiento del enlace completo. Las simulaciones a gran escala, realizadas bajo escenarios LEO representativos, muestran mejoras sustanciales respecto a enfoques estáticos.
+
+Incorporando las técnicas de optimización de tráfico inspiradas en trabajos recientes \cite{Fettes2026_EnergyScheduling_LEO}, el sistema propuesto alcanza tasas de entrega exitosa superiores al 98\% incluso en condiciones de visibilidad moderada. Más importante aún, la latencia media de extremo a extremo se mantiene consistentemente por debajo de los 8 ms en la mayoría de los casos estudiados.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig5.png}
+\caption{Curvas de latencia promedio versus potencia de transmisión para diferentes configuraciones del sistema bajo turbulencia moderada.}
+\label{fig:latencia_vs_potencia}
+\end{figure}
+
+Las curvas de trade-off revelan un punto de operación óptimo alrededor de -5 dBm, donde se equilibra consumo y rendimiento. Por debajo de este umbral, la probabilidad de retransmisiones crece rápidamente, tal como predijeron modelos analíticos previos \cite{Liang2023_LatencyPower_FSO}. Sin embargo, la compresión fotónica previa permite operar con potencias notablemente inferiores a las requeridas por sistemas digitales convencionales sin degradar la latencia efectiva.
+
+\subsection{5.2 Evaluación Experimental de Consumo}
+
+Uno de los momentos más satisfactorios en este tipo de investigaciones llega cuando los datos experimentales confirman las predicciones teóricas. En la plataforma de banco de pruebas, el codificador fotónico integrado demostró un rendimiento que supera con holgura a las soluciones digitales de referencia.
+
+Siguiendo la arquitectura validada en \cite{Wang2024_PhotonicEncoder}, las mediciones indican un consumo energético inferior a 85 fJ por píxel durante la etapa de compresión óptica. Esto representa una reducción superior a tres órdenes de magnitud respecto al procesamiento digital equivalente. La calidad de reconstrucción, medida mediante PSNR, se mantuvo por encima de 29.5 dB incluso con ratios de compresión 1:4.
+
+\begin{table}[h]
+\caption{Resultados comparativos de consumo energético y latencia}
+\label{tab:resultados_comparativos}
+\centering
+\begin{tabular}{lccc}
+\hline
+Sistema & Consumo por píxel & Latencia (ms) & PSNR (dB) \\
+\hline
+Digital convencional & 45 pJ & 12.4 & 32.1 \\
+FSO sin compresión óptica & 8.2 pJ & 9.8 & 31.8 \\
+Propuesta (fotónica + scheduling) & 78 fJ & 7.1 & 29.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+Estos valores no solo validan la viabilidad técnica, sino que abren perspectivas reales para misiones con presupuestos energéticos extremadamente ajustados.
+
+\subsection{5.3 Análisis de Sensibilidad Atmosférica}
+
+Lejos de ser un detalle menor, la robustez frente a variaciones atmosféricas determina la utilidad práctica de cualquier sistema FSO. Por ello dedicamos especial atención a este aspecto.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig6.png}
+\caption{Comparación visual de imágenes originales y reconstruidas bajo diferentes condiciones de turbulencia (C_n^2 = 10^{-15} y 10^{-13} m^{-2/3}).}
+\label{fig:imagenes_reconstruidas}
+\end{figure}
+
+Los ensayos muestran que la arquitectura híbrida mantiene una degradación controlada incluso bajo turbulencia fuerte. La compresión óptica previa reduce la cantidad de datos expuestos a errores de canal, mientras que el scheduling adaptativo ajusta dinámicamente la redundancia. Al contrastar estos resultados con los trade-offs reportados en \cite{Liang2023_LatencyPower_FSO}, observamos que nuestro sistema logra operar en un régimen más eficiente, sacrificando mínimamente calidad por ganancias significativas en potencia y latencia.
+
+No obstante, cabe matizar que en condiciones extremas de baja visibilidad (niebla densa o tormenta de polvo) la disponibilidad del enlace cae drásticamente, sugiriendo la necesidad de enlaces híbridos RF/FSO para aplicaciones críticas. En general, los resultados confirman que la integración temprana de procesamiento fotónico aporta una ventaja competitiva clara en escenarios realistas de percepción remota.

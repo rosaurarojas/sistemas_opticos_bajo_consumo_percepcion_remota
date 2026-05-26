@@ -1,0 +1,61 @@
+\section{Modelo de Enlace Óptico de Bajo Consumo}
+
+\subsection{3.1 Modelo de Propagación y Atenuación}
+
+Particularmente llamativo es el hecho de que muchos análisis de enlaces FSO sigan tratando la atmósfera como un simple factor de atenuación constante. La realidad, tras años observando datos de campo, dista mucho de esa simplificación.
+
+El modelo de propagación desarrollado en este trabajo incorpora tanto pérdidas deterministas como estocásticas. La ecuación central del presupuesto de enlace se expresa como:
+
+\begin{equation}
+P_r = P_t \cdot G_t \cdot G_r \cdot \eta \cdot \left( \frac{\lambda}{4\pi R} \right)^2 \cdot \tau_{atm} \cdot h_{turb} \cdot L_{other}
+\label{eq:link_budget}
+\end{equation}
+
+donde $P_r$ y $P_t$ representan potencias recibida y transmitida, $G_t$ y $G_r$ las ganancias de los terminales ópticos, $\tau_{atm}$ la transmisión atmosférica media, $h_{turb}$ el factor de desvanecimiento por turbulencia y $L_{other}$ pérdidas adicionales diversas.
+
+Este modelo no solo considera la atenuación Beer-Lambert dependiente de visibilidad y longitud de onda, sino que integra la distribución Gamma-Gamma para caracterizar la fluctuación de intensidad inducida por turbulencia. En escenarios de percepción remota, donde la variabilidad atmosférica es elevada, este enfoque permite predecir con mayor fiabilidad los requisitos mínimos de potencia transmitida.
+
+\subsection{3.2 Arquitectura Fotónica para Codificación}
+
+Uno de los aspectos más reveladores al examinar implementaciones reales es la enorme brecha energética entre el procesamiento digital posterior a la detección y las operaciones realizadas directamente en el dominio óptico. Aquí es donde la fotónica integrada cobra especial relevancia.
+
+La arquitectura propuesta se basa en un codificador fotónico inspirado en técnicas de proyecciones aleatorias ópticas. El esquema fundamental consiste en una matriz de moduladores Mach-Zehnder integrados que proyectan la información de la imagen sobre un conjunto reducido de bases aleatorias, consiguiendo compresión directamente en el plano óptico \cite{Wang2024_PhotonicEncoder}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Esquema de la arquitectura del codificador fotónico integrado propuesto. Se muestran las etapas de entrada de imagen, proyecciones aleatorias ópticas mediante MZI y salida comprimida.}
+\label{fig:codificador_fotonico}
+\end{figure}
+
+Esta estructura, implementada sobre plataforma silicon photonics, permite realizar la compresión con consumos energéticos extremadamente bajos. A diferencia de los enfoques digitales que requieren conversión ADC de alta velocidad y procesadores intensivos, el diseño fotónico opera analógicamente, evitando conversiones innecesarias y reduciendo drásticamente la latencia de pre-procesamiento.
+
+Aunque prometedora, esta aproximación requiere cuidadosa calibración térmica y control de fase preciso, aspectos que siguen representando desafíos prácticos en entornos no controlados.
+
+\subsection{3.3 Análisis de Trade-off Latencia-Potencia}
+
+Resulta revelador observar cómo la relación entre potencia de transmisión y latencia no es lineal ni intuitiva en enlaces FSO satelitales. Trabajos previos han establecido marcos analíticos sólidos para cuantificar este compromiso \cite{Liang2023_LatencyPower_FSO}.
+
+En nuestro análisis, extendemos dichos modelos incorporando el impacto del codificador fotónico. La latencia total se modela como la suma de latencia de codificación (prácticamente constante y muy baja), tiempo de propagación, tiempo de espera por scheduling y latencia de retransmisiones inducidas por desvanecimientos.
+
+\begin{table}[h]
+\caption{Parámetros principales de simulación del modelo de enlace}
+\label{tab:parametros_simulacion}
+\centering
+\begin{tabular}{lc}
+\hline
+Parámetro & Valor \\
+\hline
+Longitud de onda & 1550 nm \\
+Distancia de enlace & 500--2000 km \\
+Diámetro de apertura Tx/Rx & 0.1 m / 0.3 m \\
+Tasa de bits objetivo & 1--10 Gbps \\
+Modelo de turbulencia & Gamma-Gamma \\
+Visibilidad media & 10--20 km \\
+\hline
+\end{tabular}
+\end{table}
+
+Los resultados preliminares del modelo muestran que reducir la potencia transmitida por debajo de cierto umbral aumenta significativamente la probabilidad de outage, forzando retransmisiones que degradan la latencia efectiva. No obstante, la compresión fotónica previa mitiga este efecto al reducir sustancialmente el volumen de datos a transmitir, permitiendo operar con potencias más bajas sin penalizar excesivamente la latencia.
+
+Este trade-off no admite soluciones universales. En entornos con turbulencia fuerte, por ejemplo, parece más eficiente sacrificar algo de latencia para mantener un consumo energético globalmente menor. El modelo desarrollado busca precisamente ofrecer una herramienta cuantitativa que permita navegar estas decisiones de diseño de forma sistemática.

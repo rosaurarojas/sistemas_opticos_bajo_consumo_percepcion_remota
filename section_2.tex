@@ -1,0 +1,47 @@
+\section{Antecedentes y Estado del Arte}
+
+\subsection{2.1 Comunicaciones FSO en Redes Satelitales}
+
+Resulta particularmente llamativo cómo las comunicaciones ópticas en espacio libre han pasado en menos de una década de ser una tecnología experimental a un pilar potencial para las constelaciones de satélites de órbita baja. La capacidad de ofrecer enlaces de varios gigabits por segundo con antenas compactas y sin licencia de espectro ha captado la atención de operadores de mega-constelaciones.
+
+Un análisis exhaustivo reciente destaca que las tecnologías FSO destacan por su ancho de banda prácticamente ilimitado, su inherente direccionalidad que mejora la seguridad y su potencial para reducir drásticamente la latencia en enlaces inter-satélite e inter-orbitales \cite{Alimi2024_FSO_Survey}. No obstante, cabe matizar que estas ventajas vienen acompañadas de desafíos atmosféricos significativos, especialmente en enlaces tierra-espacio.
+
+En muchos casos estudiados, las técnicas de mitigación de turbulencia como la diversidad espacial, la modulación adaptativa y los códigos de corrección de errores avanzados han permitido mejorar sustancialmente la disponibilidad del enlace. Sin embargo, estas soluciones tienden a incrementar el consumo energético o la complejidad del sistema, creando un compromiso que sigue sin resolverse completamente en escenarios de percepción remota de alta cadencia.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Evolución temporal del número de publicaciones en comunicaciones FSO y fotónica de bajo consumo (2018--2026).}
+\label{fig:evolucion_publicaciones}
+\end{figure}
+
+\subsection{2.2 Técnicas de Procesamiento Fotónico Integrado}
+
+Uno de los campos que más ha evolucionado en los últimos años es el procesamiento óptico analógico directamente en el dominio fotónico. Lejos de ser un concepto futurista, las plataformas de silicio-fotónica han demostrado su capacidad para realizar operaciones complejas de compresión y extracción de características con consumos energéticos que desafían a los enfoques digitales convencionales.
+
+Destaca especialmente el trabajo que presenta un codificador fotónico integrado capaz de realizar compresión de imágenes mediante proyecciones aleatorias ópticas. Los resultados experimentales reportan ratios de compresión de hasta 1:4 con valores de PSNR superiores a 28 dB, todo ello consumiendo menos de 100 fJ por píxel \cite{Wang2024_PhotonicEncoder}. Estas cifras no son simplemente impresionantes: representan un cambio de paradigma para sensores remotos donde el presupuesto energético es extremadamente ajustado.
+
+Aun así, no todo es optimismo. La mayoría de estas implementaciones todavía operan en entornos controlados de laboratorio y su robustez ante variaciones de temperatura o vibraciones propias de plataformas UAV o satelitales requiere mayor maduración.
+
+\subsection{2.3 Estrategias de Optimización de Potencia y Latencia}
+
+Aunque los avances en hardware fotónico son prometedores, la optimización conjunta de potencia y latencia sigue representando uno de los problemas más delicados en redes FSO satelitales. Resulta revelador observar cómo trabajos recientes han comenzado a modelar explícitamente este trade-off.
+
+Un estudio enfocado en redes FSO satelitales analizó detalladamente cómo la selección de potencia de transmisión afecta tanto la latencia de cola como la fiabilidad del enlace, proponiendo esquemas adaptativos que logran mejoras significativas en escenarios realistas \cite{Liang2023_LatencyPower_FSO}. Complementando este enfoque, investigaciones más recientes han explorado algoritmos de scheduling de tráfico energéticamente eficientes para downlinks ópticos en constelaciones LEO, demostrando reducciones notables en el consumo total del sistema mediante la coordinación inteligente de ventanas de transmisión \cite{Fettes2026_EnergyScheduling_LEO}.
+
+\begin{table}[h]
+\caption{Comparativa de consumo energético en diferentes enfoques para procesamiento y transmisión en percepción remota}
+\label{tab:consumo_energetico}
+\centering
+\begin{tabular}{lccc}
+\hline
+Enfoque & Consumo por píxel & Latencia típica & Referencia \\
+\hline
+Procesamiento digital convencional & 10--100 pJ & 1--10 ms & -- \\
+Codificación fotónica integrada & $<$100 fJ & $<$1 ms & \cite{Wang2024_PhotonicEncoder} \\
+FSO con scheduling adaptativo & Reducción 40--60\% & Variable & \cite{Fettes2026_EnergyScheduling_LEO} \\
+\hline
+\end{tabular}
+\end{table}
+
+A pesar de estos progresos, persisten brechas importantes. Pocas soluciones abordan simultáneamente el procesamiento en el sensor, la transmisión óptica y el scheduling de red bajo condiciones atmosféricas dinámicas. Esta fragmentación en la literatura revela la necesidad de arquitecturas holísticas como la que se propone en este trabajo.

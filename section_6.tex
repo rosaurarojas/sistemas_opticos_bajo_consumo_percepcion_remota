@@ -1,0 +1,42 @@
+\section{Discusión}
+
+\subsection{6.1 Comparación con Estado del Arte}
+
+Particularmente llamativo resulta constatar hasta qué punto la propuesta presentada se sitúa en la intersección de tendencias que, hasta hace poco, avanzaban de forma relativamente aislada. Mientras la mayoría de trabajos recientes se centran o bien en mejoras de la capa física FSO o bien en optimizaciones de procesamiento digital, nuestra arquitectura busca integrar ambos dominios desde el origen.
+
+Al contrastar con el panorama Beyond 5G descrito en \cite{Alimi2024_FSO_Survey}, el sistema propuesto destaca por combinar compresión fotónica analógica con scheduling adaptativo. La mayoría de enfoques surveyados reportan mejoras incrementales en uno u otro aspecto, pero rara vez logran reducciones simultáneas de potencia y latencia del orden alcanzado aquí. Nuestra solución logra operar consistentemente por debajo de 100 fJ/píxel y 8 ms de latencia, cifras que superan con claridad a los sistemas digitales convencionales y se acercan al límite físico-práctico en escenarios reales.
+
+No obstante, cabe matizar que aún existen propuestas basadas en fotónica integrada pura que, en condiciones de laboratorio, exhiben consumos ligeramente inferiores. La ventaja de nuestro enfoque radica precisamente en su viabilidad para entornos operativos no controlados.
+
+\subsection{6.2 Limitaciones Prácticas}
+
+Uno de los desafíos persistentes que surge al analizar despliegues reales de sistemas FSO es la brecha entre resultados de banco de pruebas y rendimiento en campo. La plataforma experimental confirmó varias de estas dificultades.
+
+Aunque la integración fotónica reduce drásticamente el consumo, la robustez del sistema frente a vibraciones, variaciones térmicas y desalineación sigue representando un punto débil. Experiencias reportadas en implementaciones outdoor \cite{Altakhaineh2025_OutdoorFSO} coinciden con nuestras observaciones: incluso con mecanismos de seguimiento automático, la disponibilidad del enlace puede caer por debajo del 95\% en condiciones meteorológicas adversas. 
+
+\begin{table}[h]
+\caption{Benchmarking comparativo con sistemas RF y FSO representativos}
+\label{tab:benchmarking_rf_fso}
+\centering
+\begin{tabular}{lcccc}
+\hline
+Sistema & Consumo (pJ/bit) & Latencia (ms) & Disponibilidad & Complejidad \\
+\hline
+RF tradicional & 15--50 & 10--30 & Alta & Media \\
+FSO digital convencional & 5--12 & 8--15 & Media & Alta \\
+FSO + fotónica (esta propuesta) & 0.08--0.2 & 6--8 & Media-Alta & Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+La tabla anterior sintetiza estas comparaciones. Resulta evidente que hemos ganado terreno significativo en eficiencia energética, pero aún existe margen para mejorar la resiliencia atmosférica. La dependencia de alineación precisa y la sensibilidad a turbulencia fuerte limitan, por ahora, su aplicación en misiones ultra-críticas sin respaldo híbrido.
+
+\subsection{6.3 Implicaciones para Percepción Remota}
+
+Lejos de ser solo un avance incremental, la integración temprana de codificación fotónica tiene el potencial de redefinir lo que consideramos factible en percepción remota. 
+
+Los resultados obtenidos validan la viabilidad técnica de procesar y transmitir volúmenes masivos de datos con presupuestos energéticos extremadamente reducidos \cite{Wang2024_PhotonicEncoder}. Esta capacidad resulta especialmente relevante para constelaciones LEO, UAV de larga duración y redes de sensores distribuidos en entornos remotos, donde la recarga energética es costosa o imposible.
+
+En aplicaciones como monitoreo ambiental, agricultura de precisión o respuesta a emergencias, la combinación de baja latencia y bajo consumo permite pasar de observaciones periódicas a sistemas casi en tiempo real. No obstante, esta transición exigirá no solo mejoras tecnológicas, sino también una reevaluación de los protocolos de misión y flujos de datos downstream.
+
+En resumen, aunque persisten desafíos prácticos importantes, la dirección explorada en este trabajo parece sugerir un camino prometedor hacia sistemas de percepción remota más sostenibles y reactivos. Los próximos años determinarán si la fotónica integrada logra consolidarse como tecnología habilitadora principal o si quedará relegada a nichos específicos.

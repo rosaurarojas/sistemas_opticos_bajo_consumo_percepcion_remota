@@ -1,0 +1,43 @@
+\section{Metodología y Propuesta de Arquitectura}
+
+\subsection{4.1 Diseño del Codificador Fotónico Integrado}
+
+Tras haber modelado los desafíos de propagación, surge de forma natural la necesidad de intervenir lo antes posible en la cadena de procesamiento. Particularmente llamativo es el potencial que ofrece mover la compresión al dominio óptico.
+
+El diseño del codificador fotónico propuesto adapta y extiende la arquitectura basada en proyecciones aleatorias demostrada recientemente en plataformas de silicio-fotónica \cite{Wang2024_PhotonicEncoder}. La implementación se realiza sobre un proceso CMOS-compatible que facilita una eventual integración con detectores y circuitos de control en un mismo chip.
+
+El flujo comienza con la captura de la imagen por un sensor focal plane array. En lugar de digitalizar inmediatamente la información, la señal óptica se proyecta sobre un conjunto de moduladores Mach-Zehnder dispuestos en matriz. Esta proyección reduce el volumen de datos en el dominio analógico, antes de cualquier conversión electro-óptica costosa en energía.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Diagrama de bloques del sistema híbrido fotónico-digital propuesto para enlaces FSO de bajo consumo en percepción remota.}
+\label{fig:diagrama_sistema}
+\end{figure}
+
+Esta aproximación no solo reduce drásticamente el consumo energético, sino que minimiza la latencia de pre-procesamiento. No obstante, cabe matizar que la precisión de la compresión depende fuertemente de la estabilidad térmica y del control de fase de los moduladores, aspectos críticos en entornos operativos reales.
+
+\subsection{4.2 Algoritmos de Scheduling Energéticamente Eficiente}
+
+Uno de los desafíos persistentes al integrar procesamiento fotónico con transmisión satelital radica en coordinar las ventanas de transmisión con las condiciones cambiantes del canal. 
+
+La propuesta incorpora un algoritmo de scheduling adaptativo inspirado en técnicas recientes para downlinks ópticos LEO \cite{Fettes2026_EnergyScheduling_LEO}. El núcleo del método consiste en minimizar una función objetivo multi-término que equilibra consumo energético, latencia de entrega y fiabilidad del enlace:
+
+\begin{equation}
+\min \left( w_1 \cdot E_{total} + w_2 \cdot L_{avg} + w_3 \cdot P_{outage} \right)
+\label{eq:optimizacion}
+\end{equation}
+
+donde $E_{total}$ representa la energía consumida por bit transmitido (incluyendo codificación fotónica y amplificación), $L_{avg}$ la latencia media de los paquetes, y $P_{outage}$ la probabilidad de interrupción del enlace. Los pesos $w_i$ se ajustan dinámicamente según la prioridad de la misión (por ejemplo, mayor énfasis en latencia para aplicaciones de respuesta a desastres).
+
+El algoritmo opera en dos escalas temporales: una planificación a largo plazo basada en predicciones orbitales y otra reactiva que ajusta potencia y tasa de transmisión según mediciones en tiempo real de la intensidad recibida. Esta combinación permite explotar las ventanas de visibilidad óptima mientras se mantiene el consumo global bajo control.
+
+\subsection{4.3 Plataforma Experimental}
+
+Lejos de limitarse al análisis teórico, la validación de la arquitectura propuesta requirió el desarrollo de una plataforma experimental realista. 
+
+El banco de pruebas combina un prototipo del codificador fotónico (implementado sobre chip silicon-on-insulator) con un enlace FSO de rango medio en entorno outdoor. Las consideraciones de implementación siguen lecciones extraídas de despliegues prácticos recientes de sistemas FSO en condiciones reales \cite{Altakhaineh2025_OutdoorFSO}, particularmente en lo relativo a mitigación de vibraciones, alineación automática y compensación de efectos atmosféricos.
+
+La estación transmisora integra el codificador fotónico, un amplificador óptico de bajo consumo y un telescopio de 10 cm de apertura. En recepción se emplea un fotodetector de alta velocidad acoplado a un demodulador digital. Se realizaron pruebas tanto en laboratorio (canal controlado) como en campo, con distancias de hasta 1.2 km bajo diferentes condiciones de visibilidad y turbulencia.
+
+Aunque los resultados preliminares son alentadores, la plataforma revela limitaciones propias de cualquier prototipo: sensibilidad a la alineación mecánica y dependencia de la calidad del haz en condiciones meteorológicas variables. Estas observaciones han servido para refinar el modelo teórico y priorizar mejoras en trabajos futuros.

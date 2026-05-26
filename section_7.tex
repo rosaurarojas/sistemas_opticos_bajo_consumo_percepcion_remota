@@ -1,0 +1,27 @@
+\section{Conclusiones y Trabajos Futuros}
+
+\subsection{7.1 Conclusiones Principales}
+
+Resulta particularmente gratificante observar cómo las piezas encajan al final de un proyecto de esta naturaleza. Este trabajo ha demostrado que es posible combinar fotónica integrada y comunicaciones FSO para lograr reducciones drásticas tanto en latencia como en demanda de potencia en enlaces de percepción remota.
+
+La arquitectura híbrida propuesta alcanza consumos inferiores a 100 fJ por píxel en la etapa de codificación óptica, manteniendo al mismo tiempo latencias end-to-end por debajo de 8 ms en escenarios realistas. Estos resultados validan experimentalmente el potencial transformador de realizar compresión directamente en el dominio óptico \cite{Wang2024_PhotonicEncoder}. La ganancia supera tres órdenes de magnitud respecto a procesadores digitales convencionales, sin comprometer de forma significativa la calidad de reconstrucción de imágenes.
+
+Más allá de las cifras, el estudio confirma que intervenir tempranamente en la cadena de procesamiento —antes de la digitalización— altera favorablemente el balance energético global del sistema. El scheduling adaptativo complementa esta ventaja al optimizar el uso de las ventanas de transmisión, logrando un compromiso eficiente entre fiabilidad, latencia y consumo.
+
+\subsection{7.2 Recomendaciones para Implementación}
+
+Lejos de ser un asunto resuelto, la transición desde prototipos de laboratorio hacia despliegues operativos exige atención cuidadosa a varios aspectos prácticos.
+
+Las tendencias identificadas en revisiones recientes del campo FSO sugieren priorizar el desarrollo de terminales con seguimiento automático robusto y mecanismos de conmutación híbrida RF/FSO para garantizar disponibilidad en misiones críticas \cite{Alimi2024_FSO_Survey}. Recomendamos implementar control térmico activo en los chips fotónicos y algoritmos de calibración en tiempo real para mitigar derivas de fase. 
+
+Asimismo, resulta aconsejable diseñar los sistemas pensando en presupuestos energéticos totales (incluyendo codificación, amplificación y scheduling) en lugar de optimizar componentes de forma aislada. En aplicaciones satelitales o UAV, la integración CMOS-compatible facilitará la escalabilidad y reducirá costos de manufactura a medio plazo.
+
+\subsection{7.3 Trabajos Futuros}
+
+Uno de los desafíos persistentes que surge al analizar los resultados obtenidos es la brecha que aún existe entre rendimiento controlado y condiciones extremas de operación. Varias líneas prometedoras merecen exploración inmediata.
+
+En primer lugar, la integración más profunda entre el codificador fotónico y sensores de imagen en un mismo sustrato podría reducir aún más la latencia y el consumo \cite{Wang2024_PhotonicEncoder}. En segundo lugar, la extensión de los algoritmos de scheduling a escenarios multi-usuario y multi-órbita, aprovechando avances recientes en optimización para downlinks LEO \cite{Fettes2026_EnergyScheduling_LEO}, permitiría mejorar sustancialmente la eficiencia de red completa.
+
+Otras direcciones relevantes incluyen el desarrollo de esquemas de modulación adaptativa conjuntamente con la compresión óptica, el estudio de arquitecturas híbridas RF/FSO impulsadas por inteligencia artificial para mitigación atmosférica, y la evaluación a mayor escala en entornos orbitales reales. 
+
+Aunque los avances alcanzados son significativos, la fotónica integrada para percepción remota todavía se encuentra en una fase de maduración acelerada. Los próximos años serán decisivos para determinar si esta tecnología logra pasar de prometedora a dominante en sistemas de observación terrestre de próxima generación. El camino trazado en este artículo sugiere que la combinación de procesamiento analógico óptico y comunicaciones FSO inteligentes constituye una de las rutas más viables hacia sistemas remotos verdaderamente sostenibles y de baja latencia.

@@ -1,0 +1,26 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama esquemático de enlace FSO para percepción remota: satélite/UAV en la parte superior izquierda emitiendo haz láser fino hacia estación terrestre en la parte inferior derecha. Incluir bloques funcionales simples: fuente fotónica, modulador, canal atmosférico con ícono de turbulencia ligera, receptor fotónico. Flechas claras indicando dirección de señal óptica. Estilo limpio IEEE, líneas precisas, elementos técnicos minimalistas."
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Gráfico de evolución temporal (barras o línea) del número de publicaciones científicas en comunicaciones FSO y fotónica de bajo consumo desde 2018 hasta 2026. Eje X: años (2018, 2020, 2022, 2024, 2026), Eje Y: número de publicaciones (0 a 350). Dos series de datos: una para FSO general (barras azul cobalto) y otra para fotónica de bajo consumo (línea gris con marcadores). Estilo limpio IEEE, líneas precisas, leyenda minimalista fuera de la imagen."
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Esquema detallado de arquitectura de codificador fotónico integrado: bloque de entrada de imagen (matriz de píxeles), array de moduladores Mach-Zehnder (MZI) en disposición en paralelo, combinación óptica de salidas, bloque de detección/comprensión. Flechas claras mostrando flujo de señal óptica. Incluir etiquetas técnicas mínimas fuera del área gráfica si es necesario pero preferible sin texto incrustado. Estilo limpio y profesional IEEE, líneas precisas y elementos geométricos simples."
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama de bloques completo del sistema híbrido propuesto: bloque Sensor Imagen → Codificador Fotónico Integrado (con icono MZI) → Modulador Óptico → Amplificador → Telescopio Tx → Canal Atmosférico (con ícono turbulencia) → Telescopio Rx → Demodulador → Procesamiento Digital. Incluir bloques de Scheduling Adaptativo y Control de Potencia conectados con flechas bidireccionales. Flujo izquierdo a derecho claro. Estilo limpio IEEE, líneas precisas, bloques rectangulares minimalistas con bordes azul cobalto."
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Gráfico de líneas múltiples mostrando curvas de latencia promedio (eje Y, ms) versus potencia de transmisión (eje X, dBm). Tres curvas: sistema propuesto (azul cobalto), baseline digital (gris), y sin scheduling (negro). Rango X: -15 a 5 dBm. Estilo limpio IEEE, líneas gruesas precisas, marcadores circulares, leyenda minimalista."
+    },
+    "fig6.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Panel comparativo de 2x3 imágenes: columna izquierda imágenes originales de percepción remota (ej. mapa terrestre o agrícola), columna central reconstruidas bajo turbulencia moderada, columna derecha bajo turbulencia fuerte. Mostrar degradación progresiva de forma clara. Estilo diagrama técnico limpio, bordes rectos, disposición en grid."
+    },
+    "fig_tab5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diseño de tabla técnica IEEE estilo benchmarking: columnas para diferentes sistemas (RF tradicional, FSO digital, Propuesta fotónica). Filas para métricas clave (consumo, latencia, disponibilidad, complejidad). Usa barras o iconos minimalistas comparativos junto a valores numéricos. Estilo limpio, líneas de grid sutiles en gris, encabezados en azul cobalto. Disposición profesional y legible."
+    },
+    "fig7_summary.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Infografía resumen de logros clave: iconos minimalistas conectados mostrando reducción de potencia (1000x), latencia (<8 ms), y bloques de arquitectura híbrida. Incluye flechas de mejora comparativa con sistemas tradicionales. Composición equilibrada, estilo IEEE limpio y profesional, elementos geométricos simples."
+    }
+}

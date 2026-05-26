@@ -1,0 +1,49 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Relevancia}
+
+Particularmente llamativo resulta observar cómo la explosión de datos procedentes de sensores remotos y constelaciones satelitales está redefiniendo los límites de lo que consideramos viable en términos de eficiencia energética. En un mundo que exige monitoreo continuo de la Tierra, respuesta rápida ante desastres y observación de alta resolución, los enlaces de percepción remota tradicionales basados en radiofrecuencia (RF) comienzan a mostrar sus limitaciones estructurales.
+
+Aunque las tecnologías FSO han ganado terreno significativo en los últimos años, su verdadero potencial emerge cuando se combinan con enfoques de procesamiento fotónico. Según un exhaustivo análisis reciente, las comunicaciones ópticas en espacio libre ofrecen ventajas sustanciales en ancho de banda, seguridad inherente y potencial de baja latencia, especialmente en escenarios beyond 5G \cite{Alimi2024_FSO_Survey}. Estas características no son meros detalles técnicos: representan una oportunidad concreta para infraestructuras críticas donde cada joule y cada milisegundo cuentan.
+
+La motivación de este trabajo nace precisamente de esa convergencia. Sistemas que procesan terabytes de datos de imágenes en órbita o desde plataformas UAV requieren no solo transmisión eficiente, sino también compresión y codificación que minimicen el consumo desde el origen.
+
+\subsection{1.2 Desafíos en Enlaces Ópticos Remotos}
+
+Uno de los desafíos persistentes que surge al analizar enlaces ópticos en entornos remotos es el delicado equilibrio entre alcance, robustez y eficiencia energética. La atenuación atmosférica, la turbulencia y la necesidad de alineación precisa imponen restricciones severas que, en muchos casos estudiados, obligan a incrementar la potencia de transmisión, comprometiendo precisamente el objetivo de bajo consumo.
+
+Resulta revelador, sin embargo, constatar que el procesamiento digital convencional en el lado del sensor constituye uno de los mayores cuellos de botella energéticos. Lejos de ser un problema marginal, el consumo asociado al acondicionamiento y compresión de imágenes de alta resolución puede dominar el presupuesto energético total del sistema.
+
+En este contexto, enfoques basados en codificadores fotónicos integrados demuestran un potencial transformador. Trabajos recientes han mostrado la viabilidad de comprimir datos de imagen a velocidades extremas consumiendo menos de 100 fJ por píxel, manteniendo al mismo tiempo compatibilidad con aplicaciones de remote sensing \cite{Wang2024_PhotonicEncoder}. Esta reducción de órdenes de magnitud no solo alivia la demanda energética, sino que abre la puerta a arquitecturas donde la latencia end-to-end pueda situarse consistentemente por debajo de los 10 ms.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Diagrama esquemático de un enlace FSO para percepción remota entre plataforma satelital/UAV y estación terrestre, mostrando componentes fotónicos clave y trayectorias de señal.}
+\label{fig:enlace_fso}
+\end{figure}
+
+\begin{table}[h]
+\caption{Comparación entre enlaces RF y Ópticos (FSO) en aplicaciones de percepción remota}
+\label{tab:rf_vs_optico}
+\centering
+\begin{tabular}{lcc}
+\hline
+Parámetro & RF & FSO \\
+\hline
+Ancho de banda típico & Limitado (GHz) & Muy alto (THz) \\
+Seguridad & Media & Alta (direccional) \\
+Consumo energético por bit & Superior & Potencialmente inferior \\
+Sensibilidad a clima & Moderada & Alta \\
+Latencia de propagación & Comparable & Comparable \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{1.3 Contribuciones del Trabajo}
+
+Lejos de ser un asunto resuelto, la literatura contemporánea sigue destacando brechas importantes en la optimización conjunta de latencia y potencia para enlaces de percepción remota \cite{Jahid2022_FSO_Survey}. Este trabajo busca contribuir precisamente en esa dirección.
+
+Nuestras principales aportaciones incluyen el desarrollo de un modelo analítico de enlace que integra explícitamente los trade-offs entre potencia y latencia bajo condiciones atmosféricas reales, la propuesta de una arquitectura híbrida fotónica-digital con codificación óptica analógica, y una evaluación combinada de simulación y prototipo que demuestra reducciones significativas de consumo (superiores a 1000x por píxel en etapas de procesamiento) manteniendo latencias sub-milisegundo.
+
+El resto del artículo se organiza de la siguiente manera: la Sección 2 revisa antecedentes y estado del arte, la Sección 3 presenta el modelo de enlace propuesto, la Sección 4 detalla la metodología y arquitectura, mientras que las Secciones 5 y 6 discuten resultados y análisis crítico. Finalmente, la Sección 7 sintetiza conclusiones y líneas de trabajo futuro.
